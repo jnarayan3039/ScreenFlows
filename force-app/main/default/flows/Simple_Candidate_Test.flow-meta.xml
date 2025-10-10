@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <description>Simple candidate selection test to troubleshoot lookup issues</description>
+    <label>Simple Candidate Test</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Selected_Candidate</name>
+        <label>Get Selected Candidate</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Show_Candidate_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Selected_Candidate_Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Candidate__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Candidate_Selection</name>
+        <label>Candidate Selection</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Selected_Candidate</targetReference>
+        </connector>
+        <fields>
+            <name>Test_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;🧪 Candidate Selection Test&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;This is a simple test to verify candidate selection is working. You should see a dropdown below with 3 candidates.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Selected_Candidate_Id</name>
+            <choiceReferences>Test_Candidate_1</choiceReferences>
+            <choiceReferences>Test_Candidate_2</choiceReferences>
+            <choiceReferences>Test_Candidate_3</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Choose Candidate</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Select a candidate from the dropdown</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Show_Candidate_Details</name>
+        <label>Show Candidate Details</label>
+        <locationX>176</locationX>
+        <locationY>542</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Candidate_Info</name>
+            <fieldText>&lt;div style="background-color: #e8f4f8; padding: 15px; border-radius: 8px;"&gt;
+&lt;h3&gt;✅ Selected Candidate Details:&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;ID:&lt;/strong&gt; {!Selected_Candidate_Id}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt; {!Get_Selected_Candidate.First_Name__c} {!Get_Selected_Candidate.Last_Name__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; {!Get_Selected_Candidate.Email__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Candidate #:&lt;/strong&gt; {!Get_Selected_Candidate.Name}&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Candidate_Selection</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <choices>
+        <name>Test_Candidate_1</name>
+        <choiceText>Jayaprakash Thatiparthi (jp.narayan@gmail.com)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>a00DY000001DDiKYAW</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Test_Candidate_2</name>
+        <choiceText>John Smith (john.smith@example.com)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>a00DY000001DDukYAG</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Test_Candidate_3</name>
+        <choiceText>Sarah Johnson (sarah.johnson@demo.com)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>a00DY000001DDupYAG</stringValue>
+        </value>
+    </choices>
+</Flow>

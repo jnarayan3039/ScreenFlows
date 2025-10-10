@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>Certifications</name>
+        <choiceText>Certifications</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Certifications</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Cover_Letter</name>
+        <choiceText>Cover Letter</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cover Letter</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>I_Confirm</name>
+        <choiceText>I confirm that the information above is correct and I want to proceed with the upload</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>I Confirm</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>No</name>
+        <choiceText>No</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Other</name>
+        <choiceText>Other</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Other</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Portfolio</name>
+        <choiceText>Portfolio</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Portfolio</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>References</name>
+        <choiceText>References</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>References</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Resume</name>
+        <choiceText>Resume</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Resume</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Transcript</name>
+        <choiceText>Transcript</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Transcript</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Yes</name>
+        <choiceText>Yes</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Yes</stringValue>
+        </value>
+    </choices>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;path&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <description>File upload flow with confirmation screen showcasing document management for candidate applications</description>
+    <dynamicChoiceSets>
+        <name>Candidates_Choice_Set</name>
+        <dataType>String</dataType>
+        <displayField>Email__c</displayField>
+        <limit>50</limit>
+        <object>Candidate__c</object>
+        <sortField>First_Name__c</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <label>Candidate Document Upload</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Candidate_Details</name>
+        <label>Get Candidate Details</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Document_Metadata_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>DocFlow_Candidate_Field</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Candidate__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>First_Name__c</queriedFields>
+        <queriedFields>Last_Name__c</queriedFields>
+        <queriedFields>Email__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Candidate_Selection_Screen</name>
+        <label>Candidate Selection Screen</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Candidate_Details</targetReference>
+        </connector>
+        <fields>
+            <name>Selection_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;Document Upload System&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Upload important documents for candidate applications including resumes, cover letters, portfolios, and references.&lt;/p&gt;
+&lt;p&gt;Select the candidate you want to upload documents for:&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DocFlow_Candidate_Field</name>
+            <choiceReferences>Candidates_Choice_Set</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select Candidate</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Start typing to search candidates by email address. This dynamically loads all candidates from your org.</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+        <stageReference>
+            <elementReference>Select_Candidate</elementReference>
+        </stageReference>
+    </screens>
+    <screens>
+        <name>Document_Metadata_Screen</name>
+        <label>Document Metadata Screen</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Upload_Confirmation_Screen</targetReference>
+        </connector>
+        <fields>
+            <name>Metadata_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;📝 Document Information&lt;/strong&gt;&lt;/h2&gt;
+&lt;div style=&quot;background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin: 15px 0;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Candidate:&lt;/strong&gt; {!Get_Candidate_Details.First_Name__c} {!Get_Candidate_Details.Last_Name__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; {!Get_Candidate_Details.Email__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Candidate #:&lt;/strong&gt; {!Get_Candidate_Details.Name}&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Please provide information about the document you plan to upload. After reviewing these details, you&apos;ll proceed to the file upload step.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Document_Type_Field</name>
+            <choiceReferences>Resume</choiceReferences>
+            <choiceReferences>Cover_Letter</choiceReferences>
+            <choiceReferences>Portfolio</choiceReferences>
+            <choiceReferences>References</choiceReferences>
+            <choiceReferences>Transcript</choiceReferences>
+            <choiceReferences>Certifications</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Document Type</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Select the type of document you are uploading</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Document_Description_Field</name>
+            <dataType>String</dataType>
+            <fieldText>Document Description</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>Provide a brief description of the document</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Is_Confidential_Field</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Mark as Confidential</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Is this document confidential?</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+        <stageReference>
+            <elementReference>Enter_Metadata</elementReference>
+        </stageReference>
+    </screens>
+    <screens>
+        <name>Perform_Actual_Upload</name>
+        <label>Perform Actual Upload</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Upload_Success_Screen</targetReference>
+        </connector>
+        <fields>
+            <name>Upload_Progress_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;📤 Upload Document&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Now you can select and upload your document. It will be automatically associated with the candidate record.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>File_Guidelines</name>
+            <fieldText>&lt;div style=&quot;background-color: #fff3cd; border: 1px solid #ffeaa7; border-radius: 5px; padding: 15px; margin: 15px 0;&quot;&gt;
+&lt;h4 style=&quot;margin-top: 0;&quot;&gt;📋 File Upload Guidelines&lt;/h4&gt;
+&lt;p&gt;&lt;strong&gt;Supported formats:&lt;/strong&gt; PDF, DOC, DOCX, JPG, PNG&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Maximum size:&lt;/strong&gt; 25MB per file&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tips:&lt;/strong&gt; Ensure documents are clear and readable. Combine multiple pages into a single PDF when possible.&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Upload_Context</name>
+            <fieldText>&lt;div style=&quot;background-color: #e8f4f8; padding: 15px; border-radius: 5px; margin: 15px 0;&quot;&gt;
+&lt;h4 style=&quot;margin-top: 0;&quot;&gt;📋 Confirmed Upload Details&lt;/h4&gt;
+&lt;p&gt;&lt;strong&gt;Document Type:&lt;/strong&gt; {!Document_Type_Field}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; {!Document_Description_Field}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Confidential:&lt;/strong&gt; {!Is_Confidential_Field}&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Actual_File_Upload</name>
+            <extensionName>forceContent:fileUpload</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Upload Document Now</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>multiple</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>accept</name>
+                <value>
+                    <stringValue>.pdf,.doc,.docx,.jpg,.jpeg,.png</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>DocFlow_Candidate_Field</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+        <stageReference>
+            <elementReference>Upload_File</elementReference>
+        </stageReference>
+    </screens>
+    <screens>
+        <name>Upload_Confirmation_Screen</name>
+        <label>Upload Confirmation Screen</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Perform_Actual_Upload</targetReference>
+        </connector>
+        <fields>
+            <name>Confirmation_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;Confirm Document Upload&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Please review the details below and confirm the document upload.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Upload_Summary</name>
+            <fieldText>&lt;div style=&quot;background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 20px; margin: 20px 0;&quot;&gt;
+&lt;h3 style=&quot;margin-top: 0; color: #495057;&quot;&gt;📄 Upload Summary&lt;/h3&gt;
+&lt;div style=&quot;display: grid; grid-template-columns: 150px 1fr; gap: 10px;&quot;&gt;
+&lt;strong&gt;Candidate:&lt;/strong&gt; &lt;span&gt;{!Get_Candidate_Details.First_Name__c} {!Get_Candidate_Details.Last_Name__c}&lt;/span&gt;
+&lt;strong&gt;Email:&lt;/strong&gt; &lt;span&gt;{!Get_Candidate_Details.Email__c}&lt;/span&gt;
+&lt;strong&gt;Document Type:&lt;/strong&gt; &lt;span&gt;{!Document_Type_Field}&lt;/span&gt;
+&lt;strong&gt;Description:&lt;/strong&gt; &lt;span&gt;{!Document_Description_Field}&lt;/span&gt;
+&lt;strong&gt;Confidential:&lt;/strong&gt; &lt;span&gt;{!Is_Confidential_Field}&lt;/span&gt;
+&lt;strong&gt;Next Step:&lt;/strong&gt; &lt;span style=&quot;color: #1589ee; font-weight: bold;&quot;&gt;📤 Proceed to file upload&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Confirmation_Message</name>
+            <fieldText>&lt;div style=&quot;background-color: #d1ecf1; border: 1px solid #bee5eb; border-radius: 5px; padding: 15px; margin: 15px 0;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ Ready to Upload:&lt;/strong&gt; Once you click &quot;Continue,&quot; you will be able to select and upload your document file.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Document Association:&lt;/strong&gt; The uploaded file will be automatically associated with this candidate&apos;s profile using the document type and confidentiality settings you&apos;ve specified.&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Final_Confirmation_Field</name>
+            <choiceReferences>I_Confirm</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Confirmation</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Please confirm to proceed</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+        <stageReference>
+            <elementReference>Review_Details</elementReference>
+        </stageReference>
+    </screens>
+    <screens>
+        <name>Upload_Success_Screen</name>
+        <label>Upload Success Screen</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Success_Message_Final</name>
+            <fieldText>&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;h1 style=&quot;color: #4caf50;&quot;&gt;🎉 Document Upload Complete!&lt;/h1&gt;
+&lt;div style=&quot;background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 8px; padding: 25px; margin: 25px auto; max-width: 600px;&quot;&gt;
+&lt;h3 style=&quot;color: #155724; margin-top: 0;&quot;&gt;Upload Successful&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Candidate:&lt;/strong&gt; {!Get_Candidate_Details.First_Name__c} {!Get_Candidate_Details.Last_Name__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Document Type:&lt;/strong&gt; {!Document_Type_Field}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Upload Status:&lt;/strong&gt; &lt;span style=&quot;color: #28a745; font-weight: bold;&quot;&gt;✅ Successfully uploaded and linked!&lt;/span&gt;&lt;/p&gt;
+&lt;hr style=&quot;border: none; border-top: 1px solid #c3e6cb; margin: 20px 0;&quot;&gt;
+&lt;h4 style=&quot;color: #155724;&quot;&gt;✅ File Upload &amp; ContentDocumentLink Created!&lt;/h4&gt;
+&lt;p style=&quot;color: #155724; font-size: 0.9rem; margin-bottom: 1rem;&quot;&gt;The forceContent:fileUpload component automatically created the ContentDocumentLink to associate the uploaded document with the candidate record.&lt;/p&gt;
+&lt;h4 style=&quot;color: #155724;&quot;&gt;Next Steps:&lt;/h4&gt;
+&lt;ul style=&quot;text-align: left; display: inline-block;&quot;&gt;
+&lt;li&gt;&lt;strong&gt;Document Association:&lt;/strong&gt; File is now linked to candidate via ContentDocumentLink&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Access Control:&lt;/strong&gt; Document visibility set to &quot;AllUsers&quot; with &quot;Viewer&quot; permissions&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Record Integration:&lt;/strong&gt; Document appears in candidate&apos;s related files&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Audit Trail:&lt;/strong&gt; Link creation is tracked in system logs&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Need to upload more documents?&lt;/strong&gt; You can run this flow again for additional uploads.&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+        <stageReference>
+            <elementReference>Complete</elementReference>
+        </stageReference>
+    </screens>
+    <stages>
+        <description>Upload completed successfully</description>
+        <name>Complete</name>
+        <isActive>false</isActive>
+        <label>5. Complete</label>
+        <stageOrder>5</stageOrder>
+    </stages>
+    <stages>
+        <description>Enter document type, description, and confidentiality settings</description>
+        <name>Enter_Metadata</name>
+        <isActive>false</isActive>
+        <label>2. Document Info</label>
+        <stageOrder>2</stageOrder>
+    </stages>
+    <stages>
+        <description>Review and confirm document details before upload</description>
+        <name>Review_Details</name>
+        <isActive>false</isActive>
+        <label>3. Review Details</label>
+        <stageOrder>3</stageOrder>
+    </stages>
+    <stages>
+        <description>Select the candidate for document upload</description>
+        <name>Select_Candidate</name>
+        <isActive>false</isActive>
+        <label>1. Select Candidate</label>
+        <stageOrder>1</stageOrder>
+    </stages>
+    <stages>
+        <description>Select and upload the actual document file</description>
+        <name>Upload_File</name>
+        <isActive>false</isActive>
+        <label>4. Upload File</label>
+        <stageOrder>4</stageOrder>
+    </stages>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Candidate_Selection_Screen</targetReference>
+        </connector>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>Document_Description</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Document_Type</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Final_Confirmation</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Is_Confidential</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Record_Id</name>
+        <label>Assign Record Id</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>IntFlow_Job_Application_Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Job_Application_Details</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>Hire</name>
+        <choiceText>Hire</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Hire</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>No_Hire</name>
+        <choiceText>No Hire</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No Hire</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Rating_1</name>
+        <choiceText>1 - Poor</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>1.0</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Rating_2</name>
+        <choiceText>2 - Below Average</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>2.0</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Rating_3</name>
+        <choiceText>3 - Average</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>3.0</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Rating_4</name>
+        <choiceText>4 - Good</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>4.0</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Rating_5</name>
+        <choiceText>5 - Excellent</choiceText>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>5.0</numberValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Strong_Hire</name>
+        <choiceText>Strong Hire</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Strong Hire</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Strong_No_Hire</name>
+        <choiceText>Strong No Hire</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Strong No Hire</stringValue>
+        </value>
+    </choices>
+    <description>Interview feedback flow showcasing lookups, radio buttons, and conditional screens for creating candidate reviews</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Hire_Recommendation_Boolean</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    {!Recommendation_Field} = &quot;Strong Hire&quot;,
+    {!Recommendation_Field} = &quot;Hire&quot;
+)</expression>
+    </formulas>
+    <label>Interview Feedback Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Review_Record</name>
+        <label>Create Review Record</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Review_Created_Screen</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Core_Competencies_Comments__c</field>
+            <value>
+                <elementReference>Interview_Notes_Field</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Core_Competencies__c</field>
+            <value>
+                <elementReference>Technical_Rating_Field</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Job_Application__c</field>
+            <value>
+                <elementReference>IntFlow_Job_Application_Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reason_Recommended__c</field>
+            <value>
+                <elementReference>Recommendation_Field</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Recommend_for_Hire__c</field>
+            <value>
+                <elementReference>Hire_Recommendation_Boolean</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Review__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Job_Application_Details</name>
+        <label>Get Job Application Details</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Interview_Feedback_Screen</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>IntFlow_Job_Application_Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Job_Application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>704</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>errorMessage</name>
+            <fieldText>&lt;p&gt;There was an error while running this flow. The error message is : {!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Interview_Feedback_Screen</name>
+        <label>Interview Feedback Screen</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Review_Record</targetReference>
+        </connector>
+        <fields>
+            <name>Feedback_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;Interview Feedback&lt;/strong&gt;&lt;/h2&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Candidate:&lt;/strong&gt; {!Get_Job_Application_Details.Candidate__r.First_Name__c} {!Get_Job_Application_Details.Candidate__r.Last_Name__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Position:&lt;/strong&gt; {!Get_Job_Application_Details.Position__r.Name}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Application #:&lt;/strong&gt; {!Get_Job_Application_Details.Name}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Rating_Section</name>
+            <fieldText>&lt;h3&gt;&lt;strong&gt;Interview Ratings&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;Rate the candidate on a scale of 1-5 (1 = Poor, 5 = Excellent)&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Technical_Rating_Field</name>
+            <choiceReferences>Rating_1</choiceReferences>
+            <choiceReferences>Rating_2</choiceReferences>
+            <choiceReferences>Rating_3</choiceReferences>
+            <choiceReferences>Rating_4</choiceReferences>
+            <choiceReferences>Rating_5</choiceReferences>
+            <dataType>Number</dataType>
+            <fieldText>Technical Skills Rating</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Evaluate the candidate&apos;s technical competence and problem-solving abilities</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Communication_Rating_Field</name>
+            <choiceReferences>Rating_1</choiceReferences>
+            <choiceReferences>Rating_2</choiceReferences>
+            <choiceReferences>Rating_3</choiceReferences>
+            <choiceReferences>Rating_4</choiceReferences>
+            <choiceReferences>Rating_5</choiceReferences>
+            <dataType>Number</dataType>
+            <fieldText>Communication Skills Rating</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Assess the candidate&apos;s ability to communicate clearly and effectively</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Culture_Rating_Field</name>
+            <choiceReferences>Rating_1</choiceReferences>
+            <choiceReferences>Rating_2</choiceReferences>
+            <choiceReferences>Rating_3</choiceReferences>
+            <choiceReferences>Rating_4</choiceReferences>
+            <choiceReferences>Rating_5</choiceReferences>
+            <dataType>Number</dataType>
+            <fieldText>Cultural Fit Rating</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Rate how well the candidate would fit with our company culture</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Overall_Rating_Field</name>
+            <choiceReferences>Rating_1</choiceReferences>
+            <choiceReferences>Rating_2</choiceReferences>
+            <choiceReferences>Rating_3</choiceReferences>
+            <choiceReferences>Rating_4</choiceReferences>
+            <choiceReferences>Rating_5</choiceReferences>
+            <dataType>Number</dataType>
+            <fieldText>Overall Rating</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Your overall assessment of the candidate</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Recommendation_Section</name>
+            <fieldText>&lt;h3&gt;&lt;strong&gt;Recommendation&lt;/strong&gt;&lt;/h3&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Recommendation_Field</name>
+            <choiceReferences>Strong_Hire</choiceReferences>
+            <choiceReferences>Hire</choiceReferences>
+            <choiceReferences>No_Hire</choiceReferences>
+            <choiceReferences>Strong_No_Hire</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Final Recommendation</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Your hiring recommendation based on the interview</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Interview_Notes_Field</name>
+            <fieldText>Interview Notes</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Detailed notes from the interview including strengths and areas for improvement</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Concerns_Field</name>
+            <fieldText>Concerns (if any)</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Any concerns or red flags identified during the interview</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Recommendation_Field</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>No Hire</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Recommendation_Field</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Strong No Hire</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Next_Steps_Field</name>
+            <fieldText>Next Steps</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Recommended next steps in the hiring process</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Recommendation_Field</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Hire</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Recommendation_Field</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Strong Hire</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Review_Created_Screen</name>
+        <label>Review Created Screen</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Review_Success_Message</name>
+            <fieldText>&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;h2&gt;✅ &lt;strong&gt;Interview Feedback Submitted Successfully!&lt;/strong&gt;&lt;/h2&gt;
+&lt;div style=&quot;background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Candidate:&lt;/strong&gt; {!Get_Job_Application_Details.Candidate__r.First_Name__c} {!Get_Job_Application_Details.Candidate__r.Last_Name__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Position:&lt;/strong&gt; {!Get_Job_Application_Details.Position__r.Name}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Overall Rating:&lt;/strong&gt; {!Overall_Rating_Field}/5&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Recommendation:&lt;/strong&gt; {!Recommendation_Field}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Review ID:&lt;/strong&gt; &lt;a href=&quot;/{!Create_Review_Record}&quot;&gt;{!Create_Review_Record}&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;The hiring manager has been notified of your feedback and will review the candidate&apos;s application.&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_Record_Id</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Communication_Rating</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Concerns</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Culture_Rating</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Interview_Notes</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>IntFlow_Job_Application_Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Next_Steps</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Overall_Rating</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Recommendation</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Technical_Rating</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+</Flow>

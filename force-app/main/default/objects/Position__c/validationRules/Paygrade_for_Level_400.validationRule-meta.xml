@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paygrade_for_Level_400</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Pay_Grade__c , &quot;ACT-400&quot;), 
+       OR(
+          ISPICKVAL(Salary_Range__c, &quot;50K-75K&quot;),
+          ISPICKVAL(Salary_Range__c, &quot;75K-90K&quot;)
+         )  
+   )</errorConditionFormula>
+    <errorDisplayField>Salary_Range__c</errorDisplayField>
+    <errorMessage>Salary range cannot be less than 90K when pay grade is 400.</errorMessage>
+</ValidationRule>

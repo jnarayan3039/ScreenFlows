@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <description>Standalone Screen Flow demo showcasing various screen elements without object dependencies</description>
+    <label>Standalone Screen Flow Demo</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Demo_Screen_1_Basic_Elements</name>
+        <label>Demo Screen 1: Basic Elements</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Demo_Screen_2_Interactive_Elements</targetReference>
+        </connector>
+        <fields>
+            <name>Welcome_Header</name>
+            <fieldText>&lt;div style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;"&gt;
+&lt;h1 style="margin: 0; font-size: 2.5rem;"&gt;🚀 Screen Flow Demo&lt;/h1&gt;
+&lt;p style="margin: 0.5rem 0 0 0; font-size: 1.2rem; opacity: 0.9;"&gt;Showcasing Modern Screen Elements&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Basic_Text_Input</name>
+            <dataType>String</dataType>
+            <fieldText>Your Name</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>Enter your full name here</helpText>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>Name must be at least 2 characters long</errorMessage>
+                <formulaExpression>LEN({!Basic_Text_Input}) &gt;= 2</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Email_Input</name>
+            <dataType>String</dataType>
+            <fieldText>Email Address</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>We'll use this to send you updates</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Department_Choice</name>
+            <choiceReferences>Engineering</choiceReferences>
+            <choiceReferences>Marketing</choiceReferences>
+            <choiceReferences>Sales</choiceReferences>
+            <choiceReferences>Operations</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Department</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>Select your department</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Experience_Years</name>
+            <dataType>Number</dataType>
+            <fieldText>Years of Experience</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>How many years of professional experience do you have?</helpText>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <validationRule>
+                <errorMessage>Experience must be between 0 and 50 years</errorMessage>
+                <formulaExpression>{!Experience_Years} &gt;= 0 &amp;&amp; {!Experience_Years} &lt;= 50</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Salary_Range</name>
+            <dataType>Currency</dataType>
+            <fieldText>Expected Salary</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>Enter your expected annual salary</helpText>
+            <isRequired>false</isRequired>
+            <scale>0</scale>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Demo_Screen_2_Interactive_Elements</name>
+        <label>Demo Screen 2: Interactive Elements</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Demo_Screen_3_Advanced_Features</targetReference>
+        </connector>
+        <fields>
+            <name>Interactive_Header</name>
+            <fieldText>&lt;h2 style="color: #1589ee;"&gt;🎯 Interactive Elements Demo&lt;/h2&gt;
+&lt;p&gt;Welcome &lt;strong&gt;{!Basic_Text_Input}&lt;/strong&gt; from &lt;strong&gt;{!Department_Choice}&lt;/strong&gt;! Let's explore interactive elements.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Skill_Level</name>
+            <choiceReferences>Beginner</choiceReferences>
+            <choiceReferences>Intermediate</choiceReferences>
+            <choiceReferences>Advanced</choiceReferences>
+            <choiceReferences>Expert</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Overall Skill Level</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>Rate your overall professional skill level</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Preferred_Work_Style</name>
+            <choiceReferences>Remote_Work</choiceReferences>
+            <choiceReferences>Office_Work</choiceReferences>
+            <choiceReferences>Hybrid_Work</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Preferred Work Style</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <helpText>How do you prefer to work?</helpText>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Available_Immediately</name>
+            <dataType>Boolean</dataType>
+            <fieldText>Available to start immediately</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>Check if you can start right away</helpText>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Start_Date</name>
+            <dataType>Date</dataType>
+            <fieldText>Preferred Start Date</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>When would you like to start?</helpText>
+            <isRequired>false</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Available_Immediately</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Additional_Comments</name>
+            <dataType>String</dataType>
+            <fieldText>Additional Comments</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Share anything else you'd like us to know</helpText>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Demo_Screen_3_Advanced_Features</name>
+        <label>Demo Screen 3: Advanced Features</label>
+        <locationX>176</locationX>
+        <locationY>542</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Demo_Screen_4_LWC_Component</targetReference>
+        </connector>
+        <fields>
+            <name>Advanced_Header</name>
+            <fieldText>&lt;h2 style="color: #1589ee;"&gt;⚡ Advanced Features Demo&lt;/h2&gt;
+&lt;div style="background-color: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;"&gt;
+&lt;h3 style="color: #495057; margin-top: 0;"&gt;Profile Summary&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt; {!Basic_Text_Input}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; {!Email_Input}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Department:&lt;/strong&gt; {!Department_Choice}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Experience:&lt;/strong&gt; {!Experience_Years} years&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Skill Level:&lt;/strong&gt; {!Skill_Level}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Work Style:&lt;/strong&gt; {!Preferred_Work_Style}&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Technical_Skills</name>
+            <choiceReferences>JavaScript</choiceReferences>
+            <choiceReferences>Python</choiceReferences>
+            <choiceReferences>Java</choiceReferences>
+            <choiceReferences>Salesforce</choiceReferences>
+            <choiceReferences>React</choiceReferences>
+            <choiceReferences>Angular</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Primary Technical Skills</fieldText>
+            <fieldType>MultiSelectCheckboxes</fieldType>
+            <helpText>Select all that apply (you can choose multiple)</helpText>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Certification_Level</name>
+            <choiceReferences>No_Certification</choiceReferences>
+            <choiceReferences>Basic_Certification</choiceReferences>
+            <choiceReferences>Professional_Certification</choiceReferences>
+            <choiceReferences>Expert_Certification</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Highest Certification Level</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <helpText>What's your highest professional certification?</helpText>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Portfolio_URL</name>
+            <dataType>String</dataType>
+            <fieldText>Portfolio/LinkedIn URL</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>Share a link to your work or profile</helpText>
+            <isRequired>false</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Demo_Screen_4_LWC_Component</name>
+        <label>Demo Screen 4: LWC Component</label>
+        <locationX>176</locationX>
+        <locationY>734</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Final_Summary_Screen</targetReference>
+        </connector>
+        <fields>
+            <name>LWC_Header</name>
+            <fieldText>&lt;h2 style="color: #1589ee;"&gt;🎨 Custom LWC Component Demo&lt;/h2&gt;
+&lt;p&gt;This screen showcases a custom Lightning Web Component integrated into a Screen Flow. The component provides an interactive skills assessment experience.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Skills_Component</name>
+            <extensionName>c:candidateSkillsSelector</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>readonly</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <outputParameters>
+                <assignToReference>Selected_Skills_Data</assignToReference>
+                <name>selectedSkillsData</name>
+            </outputParameters>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <fields>
+            <name>Component_Instructions</name>
+            <fieldText>&lt;div style="background-color: #e8f4f8; padding: 1rem; border-radius: 8px; margin: 1rem 0;"&gt;
+&lt;h4 style="color: #0c5460; margin-top: 0;"&gt;💡 How to Use the Skills Selector&lt;/h4&gt;
+&lt;ul style="color: #0c5460; margin: 0;"&gt;
+&lt;li&gt;Click on skills from the available list to add them&lt;/li&gt;
+&lt;li&gt;Set proficiency levels for each selected skill&lt;/li&gt;
+&lt;li&gt;Add years of experience for each skill&lt;/li&gt;
+&lt;li&gt;Use the search and filter features to find specific skills&lt;/li&gt;
+&lt;li&gt;Watch the real-time summary update as you make changes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Final_Summary_Screen</name>
+        <label>Final Summary Screen</label>
+        <locationX>176</locationX>
+        <locationY>926</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Success_Header</name>
+            <fieldText>&lt;div style="text-align: center;"&gt;
+&lt;h1 style="color: #4caf50; font-size: 2.5rem; margin-bottom: 1rem;"&gt;🎉 Demo Complete!&lt;/h1&gt;
+&lt;div style="background: linear-gradient(135deg, #4caf50 0%, #45a049 100%); color: white; border-radius: 12px; padding: 2rem; margin: 2rem 0;"&gt;
+&lt;h2 style="margin-top: 0; color: white;"&gt;Screen Flow Features Demonstrated&lt;/h2&gt;
+&lt;div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;"&gt;
+&lt;div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;"&gt;
+&lt;h4 style="margin: 0; color: white;"&gt;✅ Basic Elements&lt;/h4&gt;
+&lt;p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.9rem;"&gt;Text inputs, dropdowns, validation&lt;/p&gt;
+&lt;/div&gt;
+&lt;div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;"&gt;
+&lt;h4 style="margin: 0; color: white;"&gt;✅ Interactive Elements&lt;/h4&gt;
+&lt;p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.9rem;"&gt;Radio buttons, checkboxes, conditional visibility&lt;/p&gt;
+&lt;/div&gt;
+&lt;div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;"&gt;
+&lt;h4 style="margin: 0; color: white;"&gt;✅ Advanced Features&lt;/h4&gt;
+&lt;p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.9rem;"&gt;Multi-select, dynamic content, data display&lt;/p&gt;
+&lt;/div&gt;
+&lt;div style="background-color: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px;"&gt;
+&lt;h4 style="margin: 0; color: white;"&gt;✅ Custom Components&lt;/h4&gt;
+&lt;p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.9rem;"&gt;Lightning Web Component integration&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Complete_Summary</name>
+            <fieldText>&lt;div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 2rem; margin: 1rem 0;"&gt;
+&lt;h3 style="color: #495057; margin-top: 0;"&gt;📊 Your Demo Session Summary&lt;/h3&gt;
+&lt;div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;"&gt;
+&lt;div&gt;&lt;strong&gt;Name:&lt;/strong&gt; {!Basic_Text_Input}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Email:&lt;/strong&gt; {!Email_Input}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Department:&lt;/strong&gt; {!Department_Choice}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Experience:&lt;/strong&gt; {!Experience_Years} years&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Skill Level:&lt;/strong&gt; {!Skill_Level}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Work Style:&lt;/strong&gt; {!Preferred_Work_Style}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Available Now:&lt;/strong&gt; {!Available_Immediately}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Certification:&lt;/strong&gt; {!Certification_Level}&lt;/div&gt;
+&lt;/div&gt;
+&lt;hr style="margin: 1.5rem 0;"&gt;
+&lt;div&gt;&lt;strong&gt;Technical Skills:&lt;/strong&gt; {!Technical_Skills}&lt;/div&gt;
+&lt;div style="margin-top: 1rem;"&gt;&lt;strong&gt;Portfolio:&lt;/strong&gt; {!Portfolio_URL}&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div style="text-align: center; margin: 2rem 0;"&gt;
+&lt;p&gt;&lt;strong&gt;🚀 Thank you for exploring Screen Flows!&lt;/strong&gt;&lt;/p&gt;
+&lt;p style="color: #666; font-style: italic;"&gt;This demo showcased the power and flexibility of Salesforce Screen Flows with modern UI elements and custom components.&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Demo_Screen_1_Basic_Elements</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Additional_Comments</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Available_Immediately</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Basic_Text_Input</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Certification_Level</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Department_Choice</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Email_Input</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Experience_Years</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Portfolio_URL</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Preferred_Work_Style</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Salary_Range</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Selected_Skills_Data</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Skill_Level</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Start_Date</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Technical_Skills</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <choices>
+        <name>Advanced</name>
+        <choiceText>Advanced</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Advanced</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Angular</name>
+        <choiceText>Angular</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Angular</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Basic_Certification</name>
+        <choiceText>Basic Certification</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Basic Certification</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Beginner</name>
+        <choiceText>Beginner</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Beginner</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Engineering</name>
+        <choiceText>Engineering</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Engineering</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Expert</name>
+        <choiceText>Expert</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Expert</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Expert_Certification</name>
+        <choiceText>Expert Certification</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Expert Certification</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Hybrid_Work</name>
+        <choiceText>Hybrid (Mix of Remote/Office)</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Hybrid Work</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Intermediate</name>
+        <choiceText>Intermediate</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Intermediate</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Java</name>
+        <choiceText>Java</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Java</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>JavaScript</name>
+        <choiceText>JavaScript</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>JavaScript</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Marketing</name>
+        <choiceText>Marketing</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Marketing</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>No_Certification</name>
+        <choiceText>No Certification</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No Certification</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Office_Work</name>
+        <choiceText>Office Work</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Office Work</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Operations</name>
+        <choiceText>Operations</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Operations</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Professional_Certification</name>
+        <choiceText>Professional Certification</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Professional Certification</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Python</name>
+        <choiceText>Python</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Python</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>React</name>
+        <choiceText>React</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>React</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Remote_Work</name>
+        <choiceText>Remote Work</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Remote Work</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Sales</name>
+        <choiceText>Sales</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Sales</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Salesforce</name>
+        <choiceText>Salesforce</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Salesforce</stringValue>
+        </value>
+    </choices>
+</Flow>
+

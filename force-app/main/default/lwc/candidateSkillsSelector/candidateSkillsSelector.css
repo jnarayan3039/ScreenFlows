@@ -1,0 +1,234 @@
+/* Skills Selector Styles */
+.skills-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    background-color: #fafaf9;
+}
+
+.skill-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    background-color: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.skill-chip:hover {
+    background-color: #0176d3;
+    color: white;
+    border-color: #0176d3;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(1, 118, 211, 0.3);
+}
+
+.skill-chip .skill-name {
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.selected-skills-container {
+    min-height: 200px;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+}
+
+.selected-skill-item {
+    background-color: white;
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.2s ease;
+}
+
+.selected-skill-item:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.skill-header .skill-name {
+    font-weight: 600;
+    color: #181818;
+    font-size: 0.9rem;
+}
+
+.skill-rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.rating-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #706e6b;
+    margin-right: 0.5rem;
+    min-width: 70px;
+}
+
+.skill-experience {
+    margin-top: 0.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #706e6b;
+}
+
+.empty-state lightning-icon {
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+}
+
+.skills-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.skills-summary h4 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.summary-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: 0.25rem;
+}
+
+.summary-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slds-col.slds-size_1-of-4 {
+        width: 100%;
+    }
+    
+    .slds-col.slds-size_1-of-3 {
+        width: 100%;
+    }
+    
+    .slds-col.slds-size_1-of-2 {
+        width: 100%;
+    }
+    
+    .skill-rating {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .rating-label {
+        margin-bottom: 0.25rem;
+        margin-right: 0;
+    }
+}
+
+/* Animation for skill addition */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selected-skill-item {
+    animation: slideIn 0.3s ease;
+}
+
+/* Custom scrollbar for skills container */
+.skills-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.skills-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.skills-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.skills-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Focus states for accessibility */
+.skill-chip:focus {
+    outline: 2px solid #0176d3;
+    outline-offset: 2px;
+}
+
+.selected-skill-item:focus-within {
+    border-color: #0176d3;
+    box-shadow: 0 0 0 2px rgba(1, 118, 211, 0.2);
+}
+
+/* Loading state */
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}
+
+/* Error state */
+.error-message {
+    background-color: #fef7f0;
+    border: 1px solid #fe5c4c;
+    color: #8c2022;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    margin: 0.5rem 0;
+}
+
+/* Success state */
+.success-message {
+    background-color: #f0f9ff;
+    border: 1px solid #1589ee;
+    color: #014486;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    margin: 0.5rem 0;
+}
+

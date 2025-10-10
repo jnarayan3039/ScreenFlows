@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="leftText" label="Header Left Text" type="String" role="inputOnly" description="Header Left Text"/>
+            <property name="iconName" label="Icon" type="String" role="inputOnly" description="SLDS Icon String"/>
+            <property name="rightText" label="Header Right Text" type="String" role="inputOnly" description="Header Right Text"/>
+            <property name="centerText" label="center Text" type="String" role="inputOnly" description="Center Text"/>
+            <property name="title" label="Title" type="String" role="inputOnly" description="Title displayed at top of header"/>
+            <property name="titleIcon" label="Title Icon" type="String" role="inputOnly" description="SLDS Title Icon String"/>
+            <property name="helpText" label="Help Text" type="String" role="inputOnly" description="Help Text"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

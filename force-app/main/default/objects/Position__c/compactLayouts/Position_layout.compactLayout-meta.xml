@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Position_layout</fullName>
+    <fields>Hiring_Manager__c</fields>
+    <fields>Name</fields>
+    <fields>Status__c</fields>
+    <fields>Pay_Grade__c</fields>
+    <fields>Salary_Range__c</fields>
+    <label>Position layout</label>
+</CompactLayout>

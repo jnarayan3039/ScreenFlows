@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Position__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The position this skills assessment is evaluating against</description>
+    <label>Position</label>
+    <referenceTo>Position__c</referenceTo>
+    <relationshipLabel>Skills Assessments</relationshipLabel>
+    <relationshipName>Skills_Assessments</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
+

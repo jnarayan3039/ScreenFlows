@@ -1,0 +1,8 @@
+p {
+    color:blue;
+    font-size: large;
+}
+.helpText{
+    position:absolute;
+    left:700px;
+}

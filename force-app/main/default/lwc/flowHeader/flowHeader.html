@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title={title} icon-name={titleIcon}>
+        <template if:true={helpText}>
+            <lightning-helptext class="helpText" content={helpText}></lightning-helptext>
+        </template>
+        <lightning-card  variant="Narrow"  title={leftText} icon-name={iconName}>
+            <template if:true={rightText}>
+                <lightning-badge label={rightText} icon-name="custom:custom11" slot="actions"></lightning-badge>
+            </template>
+        </lightning-card>
+    </lightning-card>
+</template>

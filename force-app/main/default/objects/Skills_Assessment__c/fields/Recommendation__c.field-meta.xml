@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recommendation__c</fullName>
+    <description>Final recommendation based on skills assessment</description>
+    <label>Recommendation</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Strong Match - Highly Recommended</fullName>
+                <default>false</default>
+                <label>Strong Match - Highly Recommended</label>
+            </value>
+            <value>
+                <fullName>Good Match - Recommended</fullName>
+                <default>false</default>
+                <label>Good Match - Recommended</label>
+            </value>
+            <value>
+                <fullName>Partial Match - Consider with Training</fullName>
+                <default>false</default>
+                <label>Partial Match - Consider with Training</label>
+            </value>
+            <value>
+                <fullName>Poor Match - Not Recommended</fullName>
+                <default>false</default>
+                <label>Poor Match - Not Recommended</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
+
