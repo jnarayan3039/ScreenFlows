@@ -1,0 +1,946 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Calculate_Skills_Match_Score</name>
+        <label>Calculate Skills Match Score</label>
+        <locationX>176</locationX>
+        <locationY>650</locationY>
+        <assignmentItems>
+            <assignToReference>Skills_Match_Score</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Skills_Match_Formula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Recommendation_Level</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Recommendation_Formula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Skills_Results_Screen</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Convert_Average_Experience</name>
+        <label>Convert Average Experience</label>
+        <locationX>176</locationX>
+        <locationY>542</locationY>
+        <assignmentItems>
+            <assignToReference>Average_Experience_Years</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Average_Experience_Formula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Skills_Completeness</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Skills_Completeness</name>
+        <label>Check Skills Completeness</label>
+        <locationX>176</locationX>
+        <locationY>542</locationY>
+        <defaultConnector>
+            <targetReference>Incomplete_Skills_Screen</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Skills Incomplete</defaultConnectorLabel>
+        <rules>
+            <name>Skills_Complete</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Selected_Skills_Count</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>3.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Calculate_Skills_Match_Score</targetReference>
+            </connector>
+            <label>Skills Complete</label>
+        </rules>
+    </decisions>
+    <description>Advanced flow with LWC components showcasing candidate skills assessment, position matching, and comprehensive evaluation workflow</description>
+    <formulas>
+        <name>Average_Experience_Formula</name>
+        <dataType>Number</dataType>
+        <expression>VALUE({!Average_Experience_String})</expression>
+        <scale>1</scale>
+    </formulas>
+    <formulas>
+        <name>Recommendation_Formula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!Skills_Match_Score} &gt;= 85,
+    &quot;Strong Match - Highly Recommended&quot;,
+    IF(
+        {!Skills_Match_Score} &gt;= 70,
+        &quot;Good Match - Recommended&quot;, 
+        IF(
+            {!Skills_Match_Score} &gt;= 50,
+            &quot;Partial Match - Consider with Training&quot;,
+            &quot;Poor Match - Not Recommended&quot;
+        )
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Skills_Match_Formula</name>
+        <dataType>Number</dataType>
+        <expression>/* Simplified scoring algorithm */
+MIN(100, 
+    ({!Selected_Skills_Count} * 10) + 
+    ({!Average_Experience_Years} * 5) + 
+    ({!Expert_Skills_Count} * 15) + 
+    (IF({!Has_Technical_Skills}, 25, 0)) +
+    (IF({!Has_Leadership_Skills}, 15, 0))
+)</expression>
+        <scale>0</scale>
+    </formulas>
+    <label>Advanced Candidate Skills Assessment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Skills_Assessment_Record</name>
+        <label>Create Skills Assessment Record</label>
+        <locationX>176</locationX>
+        <locationY>1334</locationY>
+        <connector>
+            <targetReference>Assessment_Complete_Screen</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Assessment_Notes__c</field>
+            <value>
+                <elementReference>Assessment_Notes_Field</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Average_Experience__c</field>
+            <value>
+                <elementReference>Average_Experience_Years</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Candidate__c</field>
+            <value>
+                <elementReference>Get_Job_Application_Details.Candidate__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Match_Score__c</field>
+            <value>
+                <elementReference>Skills_Match_Score</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Position__c</field>
+            <value>
+                <elementReference>Get_Job_Application_Details.Position__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Recommendation__c</field>
+            <value>
+                <elementReference>Recommendation_Level</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Skills_Data__c</field>
+            <value>
+                <elementReference>Skills_JSON_Data</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Total_Skills__c</field>
+            <value>
+                <elementReference>Selected_Skills_Count</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Skills_Assessment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <dynamicChoiceSets>
+        <name>Job_Application_Choices</name>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <object>Job_Application__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <recordLookups>
+        <name>Get_Job_Application_Details</name>
+        <label>Get Job Application Details</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Candidate_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Selected_Job_Application</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Job_Application__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Candidate__c</queriedFields>
+        <queriedFields>Position__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Candidate_Details</name>
+        <label>Get Candidate Details</label>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Position_Details_From_Application</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Job_Application_Details.Candidate__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Candidate__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>First_Name__c</queriedFields>
+        <queriedFields>Last_Name__c</queriedFields>
+        <queriedFields>Email__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Position_Details_From_Application</name>
+        <label>Get Position Details From Application</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Skills_Selection_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Job_Application_Details.Position__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Position__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Status__c</queriedFields>
+        <queriedFields>Department__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Assessment_Complete_Screen</name>
+        <label>Assessment Complete Screen</label>
+        <locationX>176</locationX>
+        <locationY>1526</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Final_Success_Message</name>
+            <fieldText>&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;h1 style=&quot;color: #4caf50; font-size: 2rem; margin-bottom: 1rem;&quot;&gt;🎯 Skills Assessment Complete!&lt;/h1&gt;
+
+&lt;div style=&quot;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 2rem; margin: 2rem auto; max-width: 800px; box-shadow: 0 8px 32px rgba(0,0,0,0.1);&quot;&gt;
+&lt;h2 style=&quot;margin-top: 0; font-size: 1.5rem;&quot;&gt;Assessment Summary&lt;/h2&gt;
+&lt;div style=&quot;display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;&quot;&gt;
+&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;div style=&quot;font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;&quot;&gt;{!Skills_Match_Score}%&lt;/div&gt;
+&lt;div style=&quot;opacity: 0.9;&quot;&gt;Match Score&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;div style=&quot;font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;&quot;&gt;{!Selected_Skills_Count}&lt;/div&gt;
+&lt;div style=&quot;opacity: 0.9;&quot;&gt;Skills Assessed&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;text-align: center;&quot;&gt;
+&lt;div style=&quot;font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem;&quot;&gt;{!Average_Experience_Years}&lt;/div&gt;
+&lt;div style=&quot;opacity: 0.9;&quot;&gt;Avg Experience&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;background-color: rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; margin-top: 1rem;&quot;&gt;
+&lt;h3 style=&quot;margin: 0 0 0.5rem 0; font-size: 1.1rem;&quot;&gt;Recommendation&lt;/h3&gt;
+&lt;div style=&quot;font-size: 1.2rem; font-weight: 600;&quot;&gt;{!Recommendation_Level}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;background-color: #f8f9fa; border-radius: 8px; padding: 1.5rem; margin: 1.5rem auto; max-width: 600px; text-align: left;&quot;&gt;
+&lt;h3 style=&quot;color: #495057; margin-top: 0;&quot;&gt;📋 Next Steps:&lt;/h3&gt;
+&lt;ul style=&quot;color: #495057; line-height: 1.6;&quot;&gt;
+&lt;li&gt;Skills assessment has been saved to candidate profile&lt;/li&gt;
+&lt;li&gt;Hiring manager will receive notification with results&lt;/li&gt;
+&lt;li&gt;Recommended actions based on match score will be provided&lt;/li&gt;
+&lt;li&gt;Candidate can access skills profile in their dashboard&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;margin-top: 2rem;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Assessment ID:&lt;/strong&gt; &lt;a href=&quot;/{!Create_Skills_Assessment_Record}&quot;&gt;{!Create_Skills_Assessment_Record}&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot;color: #666; font-style: italic;&quot;&gt;Thank you for completing the comprehensive skills assessment!&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Job_Application_Selection</name>
+        <label>Job Application Selection</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Job_Application_Details</targetReference>
+        </connector>
+        <fields>
+            <name>Assessment_Header</name>
+            <fieldText>&lt;div style=&quot;text-align: center; margin-bottom: 2rem;&quot;&gt;
+&lt;h1 style=&quot;color: #1589ee; font-size: 2.5rem; margin-bottom: 0.5rem;&quot;&gt;🚀 Advanced Skills Assessment&lt;/h1&gt;
+&lt;p style=&quot;font-size: 1.1rem; color: #666; max-width: 600px; margin: 0 auto; line-height: 1.6;&quot;&gt;
+Comprehensive candidate evaluation using our advanced skills matching system. This assessment will analyze technical competencies, experience levels, and position fit using AI-powered recommendations.
+&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0;&quot;&gt;
+&lt;h2 style=&quot;margin-top: 0; font-size: 1.3rem;&quot;&gt;✨ What This Assessment Includes:&lt;/h2&gt;
+&lt;div style=&quot;display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;&quot;&gt;
+&lt;div&gt;&lt;strong&gt;🎯 Skills Matching:&lt;/strong&gt; AI-powered position alignment&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;📊 Experience Analysis:&lt;/strong&gt; Proficiency level evaluation&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;💡 Smart Recommendations:&lt;/strong&gt; Data-driven hiring insights&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;📈 Skill Gap Analysis:&lt;/strong&gt; Training opportunity identification&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Selected_Job_Application_Field</name>
+            <choiceReferences>Job_Application_Choices</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select Job Application</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Incomplete_Skills_Screen</name>
+        <label>Incomplete Skills Screen</label>
+        <locationX>330</locationX>
+        <locationY>734</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Skills_Selection_Screen</targetReference>
+        </connector>
+        <fields>
+            <name>Incomplete_Message</name>
+            <fieldText>&lt;div style=&quot;text-align: center; background-color: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 2rem; margin: 1rem 0;&quot;&gt;
+&lt;h2 style=&quot;color: #856404; margin-top: 0;&quot;&gt;⚠️ Assessment Incomplete&lt;/h2&gt;
+&lt;p style=&quot;color: #856404; font-size: 1.1rem; margin-bottom: 1.5rem;&quot;&gt;
+To complete the skills assessment, please select at least &lt;strong&gt;3 skills&lt;/strong&gt; with proficiency levels and experience.
+&lt;/p&gt;
+&lt;div style=&quot;background-color: #fff; border-radius: 6px; padding: 1rem; margin: 1rem 0;&quot;&gt;
+&lt;h3 style=&quot;color: #856404; margin-top: 0; font-size: 1rem;&quot;&gt;Current Progress:&lt;/h3&gt;
+&lt;p style=&quot;color: #856404; margin: 0;&quot;&gt;&lt;strong&gt;Skills Selected:&lt;/strong&gt; {!Selected_Skills_Count} of 3 minimum required&lt;/p&gt;
+&lt;/div&gt;
+&lt;p style=&quot;color: #856404; font-size: 0.9rem; font-style: italic;&quot;&gt;
+Click &quot;Previous&quot; to return to the skills selection and add more skills to your profile.
+&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Skills_Confirmation_Screen</name>
+        <label>Skills Confirmation Screen</label>
+        <locationX>176</locationX>
+        <locationY>1226</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Skills_Assessment_Record</targetReference>
+        </connector>
+        <fields>
+            <name>Confirmation_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;✅ Confirm Skills Assessment&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Please review all the information below and confirm to save the skills assessment.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Final_Assessment_Summary</name>
+            <fieldText>&lt;div style=&quot;background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 12px; padding: 2rem; margin: 1.5rem 0;&quot;&gt;
+&lt;h3 style=&quot;margin-top: 0; color: white;&quot;&gt;📊 Final Assessment Summary&lt;/h3&gt;
+&lt;div style=&quot;display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;&quot;&gt;
+&lt;div style=&quot;text-align: center; background-color: rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem;&quot;&gt;
+&lt;div style=&quot;font-size: 2rem; font-weight: bold;&quot;&gt;{!Skills_Match_Score}%&lt;/div&gt;
+&lt;div style=&quot;opacity: 0.9;&quot;&gt;Match Score&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;text-align: center; background-color: rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem;&quot;&gt;
+&lt;div style=&quot;font-size: 2rem; font-weight: bold;&quot;&gt;{!Selected_Skills_Count}&lt;/div&gt;
+&lt;div style=&quot;opacity: 0.9;&quot;&gt;Total Skills&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;text-align: center; background-color: rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem;&quot;&gt;
+&lt;div style=&quot;font-size: 2rem; font-weight: bold;&quot;&gt;{!Expert_Skills_Count}&lt;/div&gt;
+&lt;div style=&quot;opacity: 0.9;&quot;&gt;Expert Skills&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div style=&quot;background-color: rgba(255,255,255,0.1); border-radius: 8px; padding: 1rem; text-align: center;&quot;&gt;
+&lt;div style=&quot;font-size: 1.2rem; font-weight: 600;&quot;&gt;{!Recommendation_Level}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Candidate_Position_Summary</name>
+            <fieldText>&lt;div style=&quot;background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1rem 0;&quot;&gt;
+&lt;h4 style=&quot;color: #495057; margin-top: 0;&quot;&gt;Assessment Details&lt;/h4&gt;
+&lt;div style=&quot;display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;&quot;&gt;
+&lt;div&gt;&lt;strong&gt;Candidate:&lt;/strong&gt; {!Get_Candidate_Details.First_Name__c} {!Get_Candidate_Details.Last_Name__c}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Email:&lt;/strong&gt; {!Get_Candidate_Details.Email__c}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Position:&lt;/strong&gt; {!Get_Position_Details_From_Application.Name}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Department:&lt;/strong&gt; {!Get_Position_Details_From_Application.Department__c}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Final_Confirmation_Checkbox_Field</name>
+            <dataType>Boolean</dataType>
+            <fieldText>I confirm that all information is accurate and I want to save this skills assessment</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>You must confirm to proceed with saving the assessment</errorMessage>
+                <formulaExpression>{!Final_Confirmation_Checkbox_Field} = true</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Privacy_Notice</name>
+            <fieldText>&lt;div style=&quot;background-color: #fff3cd; border: 1px solid #ffeaa7; border-radius: 5px; padding: 1rem; margin: 1rem 0; font-size: 0.9rem;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;🔒 Privacy Notice:&lt;/strong&gt; This skills assessment will be stored securely and used only for recruitment and talent management purposes. The data will be accessible to authorized HR personnel and hiring managers.&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Skills_Results_Screen</name>
+        <label>Skills Results Screen</label>
+        <locationX>176</locationX>
+        <locationY>842</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Skills_Review_and_Notes_Screen</targetReference>
+        </connector>
+        <fields>
+            <name>Results_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;📊 Skills Assessment Results&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Based on your skills profile, here&apos;s how you match with the target position:&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Match_Score_Display</name>
+            <fieldText>&lt;div style=&quot;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 2rem; margin: 1.5rem 0; text-align: center;&quot;&gt;
+&lt;h1 style=&quot;margin: 0; font-size: 3rem; font-weight: bold;&quot;&gt;{!Skills_Match_Score}%&lt;/h1&gt;
+&lt;p style=&quot;margin: 0.5rem 0 0 0; font-size: 1.2rem; opacity: 0.9;&quot;&gt;Position Match Score&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Recommendation_Display</name>
+            <fieldText>&lt;div style=&quot;background-color: #f8f9fa; border-left: 4px solid #28a745; padding: 1.5rem; margin: 1rem 0;&quot;&gt;
+&lt;h3 style=&quot;color: #28a745; margin-top: 0; font-size: 1.2rem;&quot;&gt;🎯 Recommendation&lt;/h3&gt;
+&lt;p style=&quot;font-size: 1.1rem; font-weight: 600; color: #495057; margin: 0;&quot;&gt;{!Recommendation_Level}&lt;/p&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Detailed_Breakdown</name>
+            <fieldText>&lt;div style=&quot;display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;&quot;&gt;
+
+&lt;div style=&quot;background-color: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);&quot;&gt;
+&lt;div style=&quot;font-size: 2rem; font-weight: bold; color: #1589ee; margin-bottom: 0.5rem;&quot;&gt;{!Selected_Skills_Count}&lt;/div&gt;
+&lt;div style=&quot;color: #666; font-size: 0.9rem;&quot;&gt;Total Skills&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;background-color: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);&quot;&gt;
+&lt;div style=&quot;font-size: 2rem; font-weight: bold; color: #28a745; margin-bottom: 0.5rem;&quot;&gt;{!Average_Experience_Years}&lt;/div&gt;
+&lt;div style=&quot;color: #666; font-size: 0.9rem;&quot;&gt;Avg Years Experience&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div style=&quot;background-color: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1);&quot;&gt;
+&lt;div style=&quot;font-size: 2rem; font-weight: bold; color: #ffc107; margin-bottom: 0.5rem;&quot;&gt;{!Expert_Skills_Count}&lt;/div&gt;
+&lt;div style=&quot;color: #666; font-size: 0.9rem;&quot;&gt;Expert Level Skills&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Position_Context</name>
+            <fieldText>&lt;div style=&quot;background-color: #e8f4f8; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0;&quot;&gt;
+&lt;h3 style=&quot;color: #0c5460; margin-top: 0; font-size: 1.1rem;&quot;&gt;📋 Position Context&lt;/h3&gt;
+&lt;div style=&quot;color: #0c5460;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Position:&lt;/strong&gt; {!Get_Position_Details_From_Application.Name}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Department:&lt;/strong&gt; {!Get_Position_Details_From_Application.Department__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Status:&lt;/strong&gt; {!Get_Position_Details_From_Application.Status__c}&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Skills_Review_and_Notes_Screen</name>
+        <label>Skills Review and Notes Screen</label>
+        <locationX>176</locationX>
+        <locationY>1034</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Skills_Confirmation_Screen</targetReference>
+        </connector>
+        <fields>
+            <name>Review_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;📝 Assessment Review &amp; Notes&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Review your assessment results and add any additional notes or context before finalizing.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Skills_Summary_Display</name>
+            <fieldText>&lt;div style=&quot;background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; margin: 1rem 0;&quot;&gt;
+&lt;h3 style=&quot;color: #495057; margin-top: 0;&quot;&gt;Skills Assessment Summary&lt;/h3&gt;
+&lt;div style=&quot;display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;&quot;&gt;
+&lt;div&gt;&lt;strong&gt;Match Score:&lt;/strong&gt; {!Skills_Match_Score}%&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Total Skills:&lt;/strong&gt; {!Selected_Skills_Count}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Recommendation:&lt;/strong&gt; {!Recommendation_Level}&lt;/div&gt;
+&lt;div&gt;&lt;strong&gt;Avg Experience:&lt;/strong&gt; {!Average_Experience_Years} years&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Assessment_Notes_Field</name>
+            <fieldText>Assessment Notes</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Add any additional context, observations, or recommendations for this skills assessment</helpText>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Development_Areas_Field</name>
+            <fieldText>Suggested Development Areas</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Identify areas where the candidate could improve or gain additional skills</helpText>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Training_Recommendations_Field</name>
+            <fieldText>Training Recommendations</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>Suggest specific training programs, certifications, or learning paths</helpText>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Skills_Selection_Screen</name>
+        <label>Skills Selection Screen</label>
+        <locationX>176</locationX>
+        <locationY>434</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Convert_Average_Experience</targetReference>
+        </connector>
+        <fields>
+            <name>Skills_Screen_Header</name>
+            <fieldText>&lt;h2&gt;&lt;strong&gt;🎯 Skills Selection &amp; Assessment&lt;/strong&gt;&lt;/h2&gt;
+&lt;div style=&quot;background-color: #e8f4f8; border-radius: 8px; padding: 1rem; margin: 1rem 0;&quot;&gt;
+&lt;p&gt;&lt;strong&gt;Candidate:&lt;/strong&gt; {!Get_Candidate_Details.First_Name__c} {!Get_Candidate_Details.Last_Name__c}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Target Position:&lt;/strong&gt; {!Get_Position_Details_From_Application.Name}&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Department:&lt;/strong&gt; {!Get_Position_Details_From_Application.Department__c}&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Use the advanced skills selector below to choose and rate skills. Select at least 3 skills with proficiency levels and experience.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Skills_Selector_Component</name>
+            <extensionName>c:candidateSkillsSelector</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>candidateId</name>
+                <value>
+                    <elementReference>Get_Job_Application_Details.Candidate__c</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>positionId</name>
+                <value>
+                    <elementReference>Get_Job_Application_Details.Position__c</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>readonly</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <isRequired>true</isRequired>
+            <outputParameters>
+                <assignToReference>Skills_JSON_Data</assignToReference>
+                <name>selectedSkillsData</name>
+            </outputParameters>
+            <outputParameters>
+                <assignToReference>Selected_Skills_Count</assignToReference>
+                <name>totalSkills</name>
+            </outputParameters>
+            <outputParameters>
+                <assignToReference>Average_Experience_String</assignToReference>
+                <name>averageExperience</name>
+            </outputParameters>
+            <outputParameters>
+                <assignToReference>Expert_Skills_Count</assignToReference>
+                <name>expertSkills</name>
+            </outputParameters>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Job_Application_Selection</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Selected_Job_Application</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>AdvFlow_Candidate_Id</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Assessment_Notes</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Average_Experience_String</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Average_Experience_Years</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>1</scale>
+    </variables>
+    <variables>
+        <name>Development_Areas</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Expert_Skills_Count</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Final_Confirmation_Checkbox</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Has_Leadership_Skills</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Has_Technical_Skills</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Recommendation_Level</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Selected_Skills_Count</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Skills_JSON_Data</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Skills_Match_Score</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>Target_Position</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Training_Recommendations</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

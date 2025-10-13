@@ -1,0 +1,25 @@
+Label,Skill__mdt.Skill_ID__c,Skill__mdt.Category__c,Skill__mdt.Type__c,Skill__mdt.Active__c,Skill__mdt.Sort_Order__c
+JavaScript,js,Technical,Programming,TRUE,10
+Python,python,Technical,Programming,TRUE,20
+Java,java,Technical,Programming,TRUE,30
+React,react,Technical,Framework,TRUE,40
+Angular,angular,Technical,Framework,TRUE,50
+Node.js,nodejs,Technical,Runtime,TRUE,60
+Salesforce,salesforce,Technical,Platform,TRUE,70
+Amazon AWS,aws,Technical,Cloud,TRUE,80
+Docker,docker,Technical,DevOps,TRUE,90
+Kubernetes,kubernetes,Technical,DevOps,TRUE,100
+SQL,sql,Technical,Database,TRUE,110
+MongoDB,mongodb,Technical,Database,TRUE,120
+Leadership,leadership,Soft Skills,Management,TRUE,210
+Communication,communication,Soft Skills,Interpersonal,TRUE,220
+Teamwork,teamwork,Soft Skills,Interpersonal,TRUE,230
+Problem Solving,problem-solving,Soft Skills,Analytical,TRUE,240
+Project Management,project-management,Soft Skills,Management,TRUE,250
+Agile Methodology,agile,Soft Skills,Process,TRUE,260
+Data Analytics,analytics,Business,Analysis,TRUE,310
+Digital Marketing,marketing,Business,Marketing,TRUE,320
+Sales,sales,Business,Revenue,TRUE,330
+Financial Analysis,finance,Business,Finance,TRUE,340
+Strategic Planning,strategy,Business,Strategy,TRUE,350
+

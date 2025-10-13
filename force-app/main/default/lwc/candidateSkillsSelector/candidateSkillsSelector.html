@@ -1,8 +1,28 @@
 <template>
     <lightning-card title="Skills Assessment & Matching" icon-name="utility:rating">
-        <div class="slds-p-horizontal_medium">
-            <!-- Skills Categories -->
-            <div class="slds-grid slds-wrap slds-gutters">
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_large">
+                <lightning-spinner alternative-text="Loading skills..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={error}>
+            <div class="slds-p-around_medium">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <h2>Unable to load skills. Please refresh the page or contact your administrator.</h2>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={isLoading}>
+            <template if:false={error}>
+                <div class="slds-p-horizontal_medium">
+                    <!-- Skills Categories -->
+                    <div class="slds-grid slds-wrap slds-gutters">
                 <div class="slds-col slds-size_1-of-2">
                     <lightning-combobox
                         name="skillCategory"
@@ -151,6 +171,8 @@
                 </lightning-button>
             </div>
         </div>
+            </template>
+        </template>
     </lightning-card>
 </template>
 

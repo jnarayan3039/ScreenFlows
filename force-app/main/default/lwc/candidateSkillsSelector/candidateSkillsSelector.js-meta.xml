@@ -15,6 +15,12 @@
             <property name="candidateId" type="String" label="Candidate ID" description="The ID of the candidate to associate skills with"/>
             <property name="positionId" type="String" label="Position ID" description="The ID of the position to match skills against"/>
             <property name="readonly" type="Boolean" label="Read Only" description="Make the component read-only" default="false"/>
+            <property name="selectedSkillsData"  type="String" label="selectedSkillsData" description="selectedSkillsData" default="false"/>
+            <property name="skillsSummary"  type="String" label="Skills Summary" description="Skills Summary" default="false"/>
+            <property name="totalSkills"  type="Integer" label="Total Skills" description="Total Skills" default="0"/>
+            <property name="averageExperience"  type="String" label="Average Experience" description="Average Experience" default="0"/>
+            <property name="expertSkills"  type="Integer" label="Expert Skills" description="Expert Skills" default="0"/>
+            <property name="categories"  type="String" label="Categories" description="Categories" default="[]"/>
         </targetConfig>
         <targetConfig targets="lightning__RecordPage">
             <property name="candidateId" type="String" label="Candidate ID" description="The ID of the candidate to associate skills with"/>
@@ -23,4 +29,3 @@
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>
-

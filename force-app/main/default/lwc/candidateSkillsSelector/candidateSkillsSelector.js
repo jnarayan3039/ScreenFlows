@@ -1,45 +1,38 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import getAvailableSkills from '@salesforce/apex/SkillsService.getAvailableSkills';
 
 export default class CandidateSkillsSelector extends LightningElement {
     @api candidateId;
     @api positionId;
     @api readonly = false;
+    @api totalSkills;
+    @api averageExperience;
+    @api expertSkills;
+    @api categories;
 
     @track selectedSkills = [];
     @track searchTerm = '';
     @track selectedCategory = '';
+    @track availableSkills = [];
+    @track isLoading = true;
+    @track error;
 
-    // Available skills database
-    availableSkills = [
-        // Technical Skills
-        { id: 'js', name: 'JavaScript', category: 'Technical', type: 'Programming' },
-        { id: 'python', name: 'Python', category: 'Technical', type: 'Programming' },
-        { id: 'java', name: 'Java', category: 'Technical', type: 'Programming' },
-        { id: 'react', name: 'React', category: 'Technical', type: 'Framework' },
-        { id: 'angular', name: 'Angular', category: 'Technical', type: 'Framework' },
-        { id: 'nodejs', name: 'Node.js', category: 'Technical', type: 'Runtime' },
-        { id: 'salesforce', name: 'Salesforce', category: 'Technical', type: 'Platform' },
-        { id: 'aws', name: 'Amazon AWS', category: 'Technical', type: 'Cloud' },
-        { id: 'docker', name: 'Docker', category: 'Technical', type: 'DevOps' },
-        { id: 'kubernetes', name: 'Kubernetes', category: 'Technical', type: 'DevOps' },
-        { id: 'sql', name: 'SQL', category: 'Technical', type: 'Database' },
-        { id: 'mongodb', name: 'MongoDB', category: 'Technical', type: 'Database' },
-        
-        // Soft Skills
-        { id: 'leadership', name: 'Leadership', category: 'Soft Skills', type: 'Management' },
-        { id: 'communication', name: 'Communication', category: 'Soft Skills', type: 'Interpersonal' },
-        { id: 'teamwork', name: 'Teamwork', category: 'Soft Skills', type: 'Interpersonal' },
-        { id: 'problem-solving', name: 'Problem Solving', category: 'Soft Skills', type: 'Analytical' },
-        { id: 'project-management', name: 'Project Management', category: 'Soft Skills', type: 'Management' },
-        { id: 'agile', name: 'Agile Methodology', category: 'Soft Skills', type: 'Process' },
-        
-        // Business Skills
-        { id: 'analytics', name: 'Data Analytics', category: 'Business', type: 'Analysis' },
-        { id: 'marketing', name: 'Digital Marketing', category: 'Business', type: 'Marketing' },
-        { id: 'sales', name: 'Sales', category: 'Business', type: 'Revenue' },
-        { id: 'finance', name: 'Financial Analysis', category: 'Business', type: 'Finance' },
-        { id: 'strategy', name: 'Strategic Planning', category: 'Business', type: 'Strategy' }
-    ];
+    // Wire service to get skills from Custom Metadata
+    @wire(getAvailableSkills)
+    wiredSkills({ error, data }) {
+        this.isLoading = true;
+        if (data) {
+            this.availableSkills = data;
+            this.error = undefined;
+            this.isLoading = false;
+        } else if (error) {
+            this.error = error;
+            this.availableSkills = [];
+            this.isLoading = false;
+            this.showToast('Error', 'Failed to load skills: ' + error.body.message, 'error');
+        }
+    }
 
     skillCategories = [
         { label: 'All Categories', value: '' },
@@ -110,11 +103,27 @@ export default class CandidateSkillsSelector extends LightningElement {
 
     @api 
     get skillsSummary() {
+        // Update the @api properties so Flow can access them
+        this.totalSkills = this.selectedSkills.length;
+        
+        // Calculate average experience as string for Flow compatibility
+        if (this.selectedSkills.length === 0) {
+            this.averageExperience = '0';
+        } else {
+            const totalExp = this.selectedSkills.reduce((sum, skill) => {
+                return sum + (parseFloat(skill.experience) || 0);
+            }, 0);
+            this.averageExperience = (totalExp / this.selectedSkills.length).toFixed(1);
+        }
+        
+        this.expertSkills = this.expertSkillsCount;
+        this.categories = this.getSkillsByCategory();
+        
         return {
-            totalSkills: this.selectedSkills.length,
+            totalSkills: this.totalSkills,
             averageExperience: this.averageExperience,
-            expertSkills: this.expertSkillsCount,
-            categories: this.getSkillsByCategory()
+            expertSkills: this.expertSkills,
+            categories: this.categories
         };
     }
 
@@ -193,27 +202,40 @@ export default class CandidateSkillsSelector extends LightningElement {
     }
 
     handleExportSkills() {
-        const skillsData = this.formatSkillsForExport();
-        
-        // Create and download CSV file
-        const csvContent = this.convertToCSV(skillsData);
-        const blob = new Blob([csvContent], { type: 'text/csv' });
-        const url = window.URL.createObjectURL(blob);
-        
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `candidate-skills-${new Date().toISOString().split('T')[0]}.csv`;
-        link.click();
-        
-        window.URL.revokeObjectURL(url);
-        
-        this.dispatchEvent(new CustomEvent('showtoast', {
-            detail: {
-                title: 'Success',
-                message: 'Skills exported successfully',
-                variant: 'success'
-            }
-        }));
+        // Check if there are skills to export
+        if (!this.selectedSkills || this.selectedSkills.length === 0) {
+            this.showToast('No Skills to Export', 'Please select at least one skill before exporting.', 'warning');
+            return;
+        }
+
+        try {
+            const skillsData = this.formatSkillsForExport();
+            
+            // Create and download CSV file
+            const csvContent = this.convertToCSV(skillsData);
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `candidate-skills-${new Date().toISOString().split('T')[0]}.csv`;
+            link.style.display = 'none';
+            
+            // Append to body, click, and remove
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Revoke the object URL after a short delay
+            setTimeout(() => {
+                window.URL.revokeObjectURL(url);
+            }, 100);
+            
+            this.showToast('Success', `${this.selectedSkills.length} skills exported successfully`, 'success');
+        } catch (error) {
+            console.error('Error exporting skills:', error);
+            this.showToast('Export Failed', 'An error occurred while exporting skills. Please try again.', 'error');
+        }
     }
 
     handleSaveSkills() {
@@ -276,18 +298,23 @@ export default class CandidateSkillsSelector extends LightningElement {
         return [csvHeaders, ...csvRows].join('\n');
     }
 
+    // Utility method for showing toast messages
+    showToast(title, message, variant) {
+        const event = new ShowToastEvent({
+            title: title,
+            message: message,
+            variant: variant
+        });
+        this.dispatchEvent(event);
+    }
+
     // Lifecycle methods
     connectedCallback() {
         // Initialize component
+        // Skills are loaded via @wire decorator
         if (this.candidateId) {
-            this.loadCandidateSkills();
+            console.log('Initializing skills for candidate:', this.candidateId);
         }
-    }
-
-    loadCandidateSkills() {
-        // In a real implementation, this would load existing skills from the database
-        // For demo purposes, we'll start with an empty array
-        console.log('Loading skills for candidate:', this.candidateId);
     }
 }
 
